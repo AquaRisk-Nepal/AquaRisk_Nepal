@@ -198,7 +198,10 @@
             white-space: nowrap;
         }
         
-        .css_npl_admin2_1 {
+        .leaflet-control-layers-expanded .leaflet-control-layers-toggle {
+            display: none;
+        }
+        .css_npl_admin2_5 {
             pointer-events: none!important;
             text-shadow: -2px -2px 0 #fafafa,
                 -2px -1px 0 #fafafa,
