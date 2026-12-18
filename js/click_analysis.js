@@ -201,14 +201,14 @@
             '<div class="ca-name">' + (res.name ? res.name : 'Unnamed location') + '</div>' +
             '<div class="ca-sub">Click analysis</div><table>' +
             '<tr><td>Latitude</td><td>' + res.lat.toFixed(6) + '</td></tr>' +
-            '<tr><td>Longitude</td><td>' + res.lng.toFixed(6) + '</td></tr>' +
-            '<tr><td colspan="2" class="ca-dms">' + dms(res.lat, 'N', 'S') + ', ' + dms(res.lng, 'E', 'W') + '</td></tr>';
+            '<tr><td>Longitude</td><td>' + res.lng.toFixed(6) + '</td></tr>';
+            // '<tr><td colspan="2" class="ca-dms">' + dms(res.lat, 'N', 'S') + ', ' + dms(res.lng, 'E', 'W') + '</td></tr>';
         h += '<tr><td colspan="2"><strong>Buildings</strong></td></tr>';
         res.buffers.forEach(function (b) {
             h += '<tr><td>' + b.cfg.label + '</td><td>' + (b.buildings === null
                 ? '<em>no data</em>'
-                : '<span class="ca-sw" style="background:' + b.cls.color + '"></span><strong>' + b.buildings + '</strong> building' + (b.buildings === 1 ? '' : 's') +
-                  '<br><small>class ' + b.cls.range + '</small>') + '</td></tr>';
+                : '<span class="ca-sw" style="background:' + b.cls.color + '"></span><strong>' + b.buildings + '</strong> building' + (b.buildings === 1 ? '' : 's') );
+                //   '<br><small>class ' + b.cls.range + '</small>') + '</td></tr>';
         });
         h += '<tr><td colspan="2"><strong>Slope</strong></td></tr>';
         if (res.point) {
@@ -216,12 +216,12 @@
         } else {
             h += '<tr><td colspan="2"><em>No slope data here (outside the slope raster).</em></td></tr>';
         }
-        res.buffers.forEach(function (b) {
-            var s = b.slope;
-            h += '<tr><td>' + b.cfg.label + '</td><td>' + (s
-                ? 'mean ~' + fmtDeg(s.meanDeg) + '<br><small>range ' + fmtDeg(s.minDeg) + ' \u2013 ' + fmtDeg(s.maxDeg) + ', ' + s.n + ' px</small>'
-                : '<em>no data</em>') + '</td></tr>';
-        });
+        // res.buffers.forEach(function (b) {
+        //     var s = b.slope;
+        //     h += '<tr><td>' + b.cfg.label + '</td><td>' + (s
+        //         ? 'mean ~' + fmtDeg(s.meanDeg) + '<br><small>range ' + fmtDeg(s.minDeg) + ' \u2013 ' + fmtDeg(s.maxDeg) + ', ' + s.n + ' px</small>'
+        //         : '<em>no data</em>') + '</td></tr>';
+        // });
         h += '<tr><td colspan="2"><strong>Clay content</strong></td></tr>';
         if (res.clay) {
             h += '<tr><td>At point</td><td>~' + res.clay.val.toFixed(1) + ' ' + CONFIG.clayUnit + ' (' + res.clay.label + ')<br><small>grey index ' + res.clay.raw + '/255</small></td></tr>';
